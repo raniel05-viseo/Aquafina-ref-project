@@ -1,0 +1,30 @@
+<template>
+        <template lwc:if={isDraft}> 
+            <div class="slds-notify slds-notify_alert slds-theme_warning" role="alert">
+                <lightning-icon icon-name="utility:warning" size="small" class="slds-m-right_small"></lightning-icon>
+                <h2><strong>Warning: Approval required (Discount > 10%)</strong></h2>
+            </div>
+        </template>
+
+        <template lwc:if={isInReview}> 
+            <div class="slds-notify slds-notify_alert slds-theme_info" role="alert">
+                <lightning-icon icon-name="utility:info" size="small" class="slds-m-right_small"></lightning-icon>
+                <h2><strong>Info: Approval is Pending</strong></h2>
+            </div>
+        </template>
+
+        <template lwc:if={isApproved}> 
+            <div class="slds-notify slds-notify_alert slds-theme_success" role="alert">
+                <lightning-icon icon-name="utility:success" size="small" class="slds-m-right_small"></lightning-icon>
+                <h2><strong>Success: Approval completed</strong></h2>
+            </div>
+        </template>
+
+        <template lwc:if={isRejected}> 
+            <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_small"></lightning-icon>
+                <h2><strong>Error: Quote rejected. Update discount and resubmit</strong></h2>
+            </div>
+        </template>
+        
+</template>

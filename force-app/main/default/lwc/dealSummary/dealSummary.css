@@ -1,0 +1,41 @@
+.icon-success {
+    --sds-c-icon-color-foreground-default: #028048;
+}
+
+.icon-error {
+    --sds-c-icon-color-foreground-default: #ba0517;
+}
+
+.text-success{
+    color:#028048;
+    margin-left: 8px;
+}
+
+.text-error {
+    color:#ba0517;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.checklist-box {
+    background-color: #fcfcfc;
+    border-left: 4px solid #0176d3;
+}
+
+.highlight-discount{
+    margin-top: 8px;
+    font-size: 1.1em;
+    color: #0176d3;
+}
+
+.grand-total {
+    margin-top: 8px;
+    font-size: 1.2em;
+    color: #080707;
+}
+
+.slds-item {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}

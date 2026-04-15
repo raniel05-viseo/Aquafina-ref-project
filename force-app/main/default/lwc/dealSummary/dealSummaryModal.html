@@ -1,0 +1,154 @@
+<!-- this should be incapsulated in its own component, see https://developer.salesforce.com/docs/component-library/bundle/lightning-modal/documentation -->
+<template>
+  <lightning-modal-body>
+    <lightning-card title="Deal Summary" icon-name="custom:custom17">
+      <div class="slds-p-horizontal_medium">
+        <div
+          class="slds-grid slds-wrap slds-m-bottom_medium slds-box slds-theme_default"
+        >
+          <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+            <p class="slds-text-title">Customer / Deal Context</p>
+            <p><strong>Account:</strong> {accountName}</p>
+            <p><strong>Contact:</strong> {primaryContactName}</p>
+            <p><strong>Stage:</strong> {stage}</p>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+            <p class="slds-text-title">Quote & Product Overview</p>
+            <p><strong>Synced Quote:</strong> {quoteName}</p>
+            <p><strong>Products: </strong> {productOverview}</p>
+          </div>
+        </div>
+        <div
+          class="slds-grid slds-wrap slds-m-bottom_medium slds-box slds-theme_shade"
+        >
+          <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+            <p class="slds-text-title">List & Discount</p>
+            <p>
+              Total List Amount:
+              <lightning-formatted-number
+                value={totalListAmount}
+                format-style="currency"
+                currency-code="EUR"
+              ></lightning-formatted-number>
+            </p>
+            <p>
+              Total Discounted Amount:
+              <lightning-formatted-number
+                value={totalDiscountedAmount}
+                format-style="currency"
+                currency-code="EUR"
+              ></lightning-formatted-number>
+            </p>
+            <p class="highlight-discount">
+              Effected Deal Discount:
+              <lightning-formatted-number
+                value={effectiveDealDiscount}
+                format-style="percent"
+                currency-code="EUR"
+              ></lightning-formatted-number>
+            </p>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+            <p class="slds-text-title">Final Financial Breakdown</p>
+            <p>
+              Net Amount:
+              <lightning-formatted-number
+                value={netAmount}
+                format-style="currency"
+                currency-code="EUR"
+                currency-display-as="symbol"
+              ></lightning-formatted-number>
+            </p>
+            <p>
+              VAT (20%)
+              <lightning-formatted-number
+                value={vatAmount}
+                format-style="currency"
+                currency-code="EUR"
+                currency-display-as="symbol"
+              ></lightning-formatted-number>
+            </p>
+            <p class="grand-total">
+              Total Amount:
+              <strong
+                ><lightning-formatted-number
+                  value={totalAmount}
+                  format-style="currency"
+                  currency-code="EUR"
+                  currency-display-as="symbol"
+                ></lightning-formatted-number
+              ></strong>
+            </p>
+          </div>
+        </div>
+        <div class="slds-box slds-theme_default checklist-box">
+          <p class="slds-text-title slds-m-bottom_small">
+            <strong>Deal Readiness Checks</strong>
+          </p>
+          <ul class="slds-list_vertical slds-has-inline-block-links_space">
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkHasQuote.iconName}
+                size="small"
+                class={checkHasQuote.iconClass}
+              ></lightning-icon>
+              <span class={checkHasQuote.textClass}>
+                {checkHasQuote.label}</span
+              >
+            </li>
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkQuoteAccepted.iconName}
+                size="small"
+                class={checkQuoteAccepted.iconClass}
+              ></lightning-icon>
+              <span class={checkQuoteAccepted.textClass}>
+                {checkQuoteAccepted.label}</span
+              >
+            </li>
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkHasProducts.iconName}
+                size="small"
+                class={checkHasProducts.iconClass}
+              ></lightning-icon>
+              <span class={checkHasProducts.textClass}>
+                {checkHasProducts.label}</span
+              >
+            </li>
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkPrimaryContact.iconName}
+                size="small"
+                class={checkPrimaryContact.iconClass}
+              ></lightning-icon>
+              <span class={checkPrimaryContact.textClass}>
+                {checkPrimaryContact.label}</span
+              >
+            </li>
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkContactEmail.iconName}
+                size="small"
+                class={checkContactEmail.iconClass}
+              ></lightning-icon>
+              <span class={checkContactEmail.textClass}>
+                {checkContactEmail.label}</span
+              >
+            </li>
+            <li class="slds-item">
+              <lightning-icon
+                icon-name={checkFinancials.iconName}
+                size="small"
+                class={checkFinancials.iconClass}
+              ></lightning-icon>
+              <span class={checkFinancials.textClass}>
+                {checkFinancials.label}</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </lightning-card>
+  </lightning-modal-body>
+</template>
